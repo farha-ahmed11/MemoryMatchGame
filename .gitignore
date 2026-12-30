@@ -7,3 +7,5 @@ __pycache__/
 .pytest_cache/
 
 .vscode/
+
+data/standalone_test_leaderboard.json
