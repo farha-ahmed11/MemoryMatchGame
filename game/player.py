@@ -17,8 +17,6 @@ class Player:
         if not value:
             raise ValueError("Player name cannot be empty.")
 
-        if len(value) > 20:
-            raise ValueError("Player name cannot exceed 20 characters.")
 
         self._name = value
 

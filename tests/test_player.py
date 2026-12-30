@@ -22,9 +22,7 @@ def test_player_name_with_spaces():
         Player("   ")
 
 
-def test_player_name_too_long():
-    with pytest.raises(ValueError):
-        Player("A" * 21)
+
 
 
 def test_player_name_not_string():
