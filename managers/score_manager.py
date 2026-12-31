@@ -1,22 +1,30 @@
 class ScoreManager:
-    """Calculates the player's score based on game performance."""
 
     REWARDS = {
         "easy": 100,
-        "medium": 125,
-        "hard": 150
+        "medium": 200,
+        "hard": 300
     }
 
-    @staticmethod
-    def calculate_score(game):
-        """Calculates the current score of a game."""
+    def __init__(self, difficulty):
+        self.difficulty = difficulty
+        self.score = 0
+        self.last_time = 0
 
-        matches = game.matched_pairs
-        mismatches = game.attempts - matches
-        elapsed_time = int(game.get_elapsed_time())
+    def add_match(self):
+        self.score += self.REWARDS[self.difficulty]
 
-        reward = ScoreManager.REWARDS[game.difficulty]
+    def add_mismatch(self):
+        self.score = max(0, self.score - 10)
 
-        score = (reward * matches) - (10 * mismatches) - elapsed_time
+    def update_time(self, elapsed_time):
+        current_time = int(elapsed_time)
+        passed_seconds = current_time - self.last_time
 
-        return max(0, score)
+        if self.score > 0 and passed_seconds > 0:
+            self.score = max(0, self.score - passed_seconds)
+
+        self.last_time = current_time
+
+    def get_score(self):
+        return self.score
