@@ -1,11 +1,17 @@
+# Virtual environment
 venv/
 .venv/
 
+# Python cache
 __pycache__/
 *.py[cod]
 
+# Pytest cache
 .pytest_cache/
 
+# IDE settings
 .vscode/
+.idea/
 
-data/standalone_test_leaderboard.json
+# Local game data
+data/*.json
