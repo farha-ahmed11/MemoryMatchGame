@@ -1,3 +1,4 @@
+
 # 🧠 Memory Match Game
 
 A desktop-based Memory Match Game developed using **Python** and **Tkinter**. The game challenges players to find matching pairs of cards by remembering their positions.
@@ -134,7 +135,8 @@ MemoryMatchGame/
 │
 ├── docs/
 │   ├── images/
-│   └── diagrams/
+│   ├── diagrams/
+│   └── AI Usage Log.docx
 │
 ├── main.py
 ├── game_flow_demo.py
@@ -156,7 +158,6 @@ The project is organized into separate modules to improve code readability, main
 
 UML diagrams, flowcharts, and detailed design explanations are included in the `docs/diagrams/` directory.
 
----
 ### Class Diagram
 
 ![Class Diagram](docs/diagrams/uml_class_diagram.png)
@@ -169,6 +170,7 @@ UML diagrams, flowcharts, and detailed design explanations are included in the `
 
 ![Game Flowchart](docs/diagrams/flowchart.png)
 
+---
 
 ## ⚙️ Installation and Setup
 
@@ -228,6 +230,8 @@ AI tools were used as supporting resources during development for:
 - Assisting with project documentation.
 
 AI-generated suggestions were reviewed, adapted where appropriate, and tested during development.
+
+For more details, see the [AI Usage Log](docs/AI%20Usage%20Log.docx), which documents the AI assistance used throughout the development process.
 
 ---
 
