@@ -30,8 +30,13 @@ class GameplayScreen:
             text=f"Player: {self.controller.player.name}",
             font=("Arial", 16, "bold"),
             bg=bg,
-            fg=self.controller.COLORS["white"]
-        ).pack(pady=(10, 3))
+            fg=self.controller.COLORS["white"],
+            wraplength=600,
+            justify="center"
+        ).pack(
+            pady=(10, 3),
+            padx=20
+        )
 
         # Difficulty
         tk.Label(
@@ -45,7 +50,10 @@ class GameplayScreen:
         # Game statistics
         self.stats_label = tk.Label(
             content,
-            text="Time: 0s   |   Attempts: 0   |   Matched: 0",
+            text=(
+                f"Time: 0s   |   Attempts: 0   |   "
+                f"Matched: 0/{self.controller.game.total_pairs}"
+            ),
             font=("Arial", 12, "bold"),
             bg=bg,
             fg=self.controller.COLORS["sky_blue"]
@@ -267,7 +275,7 @@ class GameplayScreen:
             text=(
                 f"Time: {elapsed_time}s   |   "
                 f"Attempts: {game.attempts}   |   "
-                f"Matched: {game.matched_pairs}"
+                f"Matched: {game.matched_pairs}/{game.total_pairs}"
             )
         )
 

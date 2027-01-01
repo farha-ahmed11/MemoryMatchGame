@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from pathlib import Path
 
@@ -65,27 +66,123 @@ class LeaderboardScreen:
 
             self.difficulty_buttons[difficulty] = button
 
-        # Results area
-        self.results_frame = tk.Frame(
+        # Scrollable results container
+        results_container = tk.Frame(
             content,
             bg=self.controller.COLORS["white"]
         )
 
-        self.results_frame.pack(
+        results_container.pack(
             fill="both",
             expand=True,
             pady=10
         )
 
+        # Canvas
+        self.results_canvas = tk.Canvas(
+            results_container,
+            bg=self.controller.COLORS["white"],
+            highlightthickness=0
+        )
+
+        self.results_canvas.pack(
+            side="left",
+            fill="both",
+            expand=True
+        )
+
+        # Scrollbar
+        scrollbar = tk.Scrollbar(
+            results_container,
+            orient="vertical",
+            command=self.results_canvas.yview
+        )
+
+        scrollbar.pack(
+            side="right",
+            fill="y"
+        )
+
+        self.results_canvas.configure(
+            yscrollcommand=scrollbar.set
+        )
+
+        # Frame inside canvas
+        self.results_frame = tk.Frame(
+            self.results_canvas,
+            bg=self.controller.COLORS["white"]
+        )
+
+        self.canvas_window = self.results_canvas.create_window(
+            (0, 0),
+            window=self.results_frame,
+            anchor="nw"
+        )
+
+        # Update scroll region when results change
+        self.results_frame.bind(
+            "<Configure>",
+            lambda event: self.results_canvas.configure(
+                scrollregion=self.results_canvas.bbox("all")
+            )
+        )
+
+        # Keep inner frame width equal to canvas width
+        self.results_canvas.bind(
+            "<Configure>",
+            lambda event: self.results_canvas.itemconfigure(
+                self.canvas_window,
+                width=event.width
+            )
+        )
+
+        # Enable mouse-wheel scrolling
+        self.results_canvas.bind(
+            "<Enter>",
+            self.bind_mousewheel
+        )
+
+        self.results_canvas.bind(
+            "<Leave>",
+            self.unbind_mousewheel
+        )
+
         # Show Easy leaderboard by default
         self.show_results("easy")
 
-        # Back to menu
+        # Back to menu - fixed outside scrollable area
         self.controller.create_button(
             content,
             "BACK TO MENU",
             self.controller.menu_screen.show_main_menu
         ).pack(pady=(5, 0))
+
+    def bind_mousewheel(self, event):
+
+        self.results_canvas.bind_all(
+            "<MouseWheel>",
+            self.on_mousewheel
+        )
+
+    def unbind_mousewheel(self, event):
+
+        self.results_canvas.unbind_all(
+            "<MouseWheel>"
+        )
+
+    def on_mousewheel(self, event):
+
+        self.results_canvas.yview_scroll(
+            int(-1 * (event.delta / 120)),
+            "units"
+        )
+
+    def format_player_name(self, name, max_length=14):
+
+        if len(name) > max_length:
+            return name[:max_length - 3] + "..."
+
+        return name
 
     def show_results(self, difficulty):
 
@@ -114,6 +211,7 @@ class LeaderboardScreen:
         results = self.leaderboard_manager.get_leaderboard(difficulty)
 
         if not results:
+
             tk.Label(
                 self.results_frame,
                 text="No results available yet.",
@@ -122,10 +220,13 @@ class LeaderboardScreen:
                 fg=self.controller.COLORS["muted"]
             ).pack(pady=20)
 
+            self.results_canvas.yview_moveto(0)
+
             return
 
         # Configure equal column widths
         for column in range(5):
+
             self.results_frame.grid_columnconfigure(
                 column,
                 weight=1,
@@ -156,7 +257,7 @@ class LeaderboardScreen:
 
             values = [
                 row,
-                result["player_name"],
+                self.format_player_name(result["player_name"]),
                 result["score"],
                 f'{int(result["elapsed_time"] // 60):02d}:{int(result["elapsed_time"] % 60):02d}',
                 result["attempts"]
@@ -178,3 +279,6 @@ class LeaderboardScreen:
                     column=column,
                     sticky="nsew"
                 )
+
+        # Return to the top when changing difficulty
+        self.results_canvas.yview_moveto(0)
